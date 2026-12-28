@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+vector_db/
+.vscode/
+.qodo/
+.streamlit/secrets.toml
+*.log
+tests/results/*.tmp
+tests/results/*.json
+!tests/results/evaluation_20261227_193457_884463.json
