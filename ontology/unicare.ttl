@@ -1,0 +1,279 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix uni: <https://example.org/unicare#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+uni:ExampleA a uni:StudentRequest ;
+    uni:hasConcern uni:StudyPlanning .
+
+uni:ExampleB a uni:StudentRequest ;
+    uni:hasConcern uni:CounsellingRequest .
+
+uni:UniCare a owl:Ontology ;
+    rdfs:comment "Student support prototype. Service types are generic." .
+
+uni:applicability a owl:DatatypeProperty ;
+    rdfs:domain uni:SupportResource ;
+    rdfs:range xsd:string .
+
+uni:applicableTo a owl:ObjectProperty ;
+    rdfs:domain uni:SupportResource ;
+    rdfs:range uni:StudentConcern ;
+    owl:inverseOf uni:supportedBy .
+
+uni:description a owl:DatatypeProperty ;
+    rdfs:domain uni:SupportResource ;
+    rdfs:range xsd:string .
+
+uni:hasConcern a owl:ObjectProperty ;
+    rdfs:domain uni:StudentRequest ;
+    rdfs:range uni:StudentConcern .
+
+uni:phrase a owl:DatatypeProperty ;
+    rdfs:domain uni:StudentConcern ;
+    rdfs:range xsd:string .
+
+uni:recommendsResource a owl:ObjectProperty ;
+    rdfs:domain uni:StudentConcern ;
+    rdfs:range uni:GuidanceDocument ;
+    rdfs:subPropertyOf uni:supportedBy .
+
+uni:relatedTo a owl:ObjectProperty ;
+    rdfs:domain uni:StudentConcern ;
+    rdfs:range uni:StudentConcern .
+
+uni:requiresReferral a owl:ObjectProperty ;
+    rdfs:domain uni:StudentConcern ;
+    rdfs:range uni:ReferralService ;
+    rdfs:subPropertyOf uni:supportedBy .
+
+uni:resourceTitle a owl:DatatypeProperty ;
+    rdfs:domain uni:SupportResource ;
+    rdfs:range xsd:string .
+
+uni:source a owl:DatatypeProperty ;
+    rdfs:domain uni:SupportResource ;
+    rdfs:range xsd:string .
+
+uni:sourceURL a owl:DatatypeProperty ;
+    rdfs:domain uni:SupportResource ;
+    rdfs:range xsd:anyURI .
+
+uni:CourseChoice a uni:AcademicConcern ;
+    rdfs:label "Request for academic advising" ;
+    uni:phrase "academic adviser",
+        "academic advisor",
+        "choose modules",
+        "choose my courses",
+        "module selection",
+        "which modules" ;
+    uni:relatedTo uni:StudentSupport ;
+    uni:requiresReferral uni:AcademicAdvising ;
+    uni:supportedBy uni:AcademicAdvising .
+
+uni:AcademicAdvising a uni:ReferralService ;
+    rdfs:label "Academic advising" ;
+    uni:applicability "General service type. Confirm local availability and eligibility." ;
+    uni:applicableTo uni:CourseChoice ;
+    uni:description "A human adviser can discuss module choices and programme requirements." ;
+    uni:resourceTitle "Academic advising" ;
+    uni:source "OpenStax, College Success, 4.3 Making a Plan" ;
+    uni:sourceURL "https://openstax.org/books/college-success/pages/4-3-making-a-plan"^^xsd:anyURI .
+
+uni:CounsellingRequest a uni:WellbeingConcern ;
+    rdfs:label "Request to speak to a counsellor" ;
+    uni:phrase "find counseling",
+        "find counselling",
+        "see a counsellor",
+        "speak to a counsellor",
+        "speak to a counselor",
+        "talk to a counsellor",
+        "talk to a counselor" ;
+    uni:relatedTo uni:StudentSupport ;
+    uni:requiresReferral uni:CounsellingService ;
+    uni:supportedBy uni:CounsellingService .
+
+uni:CounsellingService a uni:ReferralService ;
+    rdfs:label "University counselling" ;
+    uni:applicability "General service type. Confirm local availability and eligibility." ;
+    uni:applicableTo uni:CounsellingRequest ;
+    uni:description "A student can ask about speaking to a qualified counsellor." ;
+    uni:resourceTitle "University counselling" ;
+    uni:source "OpenStax, College Success, 4.3 Making a Plan" ;
+    uni:sourceURL "https://openstax.org/books/college-success/pages/4-3-making-a-plan"^^xsd:anyURI .
+
+uni:ExamStress a uni:WellbeingConcern ;
+    rdfs:label "Ordinary examination stress" ;
+    uni:phrase "exam anxiety",
+        "exam nerves",
+        "exam stress",
+        "nervous before",
+        "worried about my exam" ;
+    uni:recommendsResource uni:KB03,
+        uni:KB08 ;
+    uni:supportedBy uni:KB03,
+        uni:KB08 .
+
+uni:KB01 a uni:GuidanceDocument ;
+    rdfs:label "Plan a week with several deadlines" ;
+    uni:applicability "general_guidance" ;
+    uni:applicableTo uni:TimeManagement ;
+    uni:description "When a report and an exam fall in the same week, put both dates on a calendar. Add fixed commitments such as lectures. Reserve specific gaps for named tasks, such as drafting the introduction or answering two practice questions." ;
+    uni:resourceTitle "Plan a week with several deadlines" ;
+    uni:source "OpenStax, College Success, 3.4 How to Manage Time" ;
+    uni:sourceURL "https://openstax.org/books/college-success/pages/3-4-how-to-manage-time"^^xsd:anyURI .
+
+uni:KB02 a uni:GuidanceDocument ;
+    rdfs:label "Remember material after reading" ;
+    uni:applicability "general_guidance" ;
+    uni:applicableTo uni:StudyPlanning ;
+    uni:description "If you recognise an answer in your notes but cannot recall it in a test, close the notes and try a question from memory. Check the answer, mark the missing step and try again without looking." ;
+    uni:resourceTitle "Remember material after reading" ;
+    uni:source "OpenStax, College Success, 6.2 Studying" ;
+    uni:sourceURL "https://openstax.org/books/college-success/pages/6-2-studying"^^xsd:anyURI .
+
+uni:KB03 a uni:GuidanceDocument ;
+    rdfs:label "Manage ordinary pre-exam nerves" ;
+    uni:applicability "general_guidance" ;
+    uni:applicableTo uni:ExamStress ;
+    uni:description "If you feel nervous about an upcoming exam, find out what the test covers and practise the kinds of questions you expect. Plan your revision early enough to leave time for sleep before the exam." ;
+    uni:resourceTitle "Manage ordinary pre-exam nerves" ;
+    uni:source "OpenStax, College Success, 6.3 Test Taking" ;
+    uni:sourceURL "https://openstax.org/books/college-success/pages/6-3-test-taking"^^xsd:anyURI .
+
+uni:KB04 a uni:GuidanceDocument ;
+    rdfs:label "Settle into a new university" ;
+    uni:applicability "general_guidance" ;
+    uni:applicableTo uni:UniversityAdjustment ;
+    uni:description "Starting university can bring several changes at once. Identify which part feels hardest this week, such as unfamiliar classroom expectations or a heavier reading load. Take one specific question about that change to a lecturer." ;
+    uni:resourceTitle "Settle into a new university" ;
+    uni:source "OpenStax, College Success, 1.2 The First Year of College Will Be an Experience" ;
+    uni:sourceURL "https://openstax.org/books/college-success/pages/1-2-the-first-year-of-college-will-be-an-experience"^^xsd:anyURI .
+
+uni:KB05 a uni:GuidanceDocument ;
+    rdfs:label "Ask for academic advice or support" ;
+    uni:applicability "general_guidance" ;
+    uni:applicableTo uni:StudentSupport ;
+    uni:description "For questions about module choices or progress towards a degree, prepare a list of completed modules, proposed courses and workload concerns. Ask an academic adviser to check the plan against current programme requirements." ;
+    uni:resourceTitle "Ask for academic advice or support" ;
+    uni:source "OpenStax, College Success, 4.3 Making a Plan" ;
+    uni:sourceURL "https://openstax.org/books/college-success/pages/4-3-making-a-plan"^^xsd:anyURI .
+
+uni:KB06 a uni:GuidanceDocument ;
+    rdfs:label "Start an assignment instead of putting it off" ;
+    uni:applicability "general_guidance" ;
+    uni:applicableTo uni:TimeManagement ;
+    uni:description "If you keep putting off an assignment, choose one small task with a clear finish. For example, write a working title and three headings. Put a start time in your calendar and close distracting apps before you begin." ;
+    uni:resourceTitle "Start an assignment instead of putting it off" ;
+    uni:source "OpenStax, College Success, 3.3 Procrastination: The Enemy Within" ;
+    uni:sourceURL "https://openstax.org/books/college-success/pages/3-3-procrastination-the-enemy-within"^^xsd:anyURI .
+
+uni:KB07 a uni:GuidanceDocument ;
+    rdfs:label "Take lecture notes with the Cornell method" ;
+    uni:applicability "general_guidance" ;
+    uni:applicableTo uni:StudyPlanning ;
+    uni:description "For Cornell notes, divide a page into a wide column for lecture notes, a narrow column for cues and a space at the bottom for a summary. During the lecture, record key ideas in the wide column. Leave gaps for details you need to check." ;
+    uni:resourceTitle "Take lecture notes with the Cornell method" ;
+    uni:source "OpenStax, College Success, 5.3 Taking Notes" ;
+    uni:sourceURL "https://openstax.org/books/college-success/pages/5-3-taking-notes"^^xsd:anyURI .
+
+uni:KB08 a uni:GuidanceDocument ;
+    rdfs:label "Settle in and manage time on exam day" ;
+    uni:applicability "general_guidance" ;
+    uni:applicableTo uni:ExamStress ;
+    uni:description "If you feel nervous before an exam, aim to reach the exam room a little early. Set out only permitted materials, take a few calm breaths and give yourself a quiet moment before the test starts." ;
+    uni:resourceTitle "Settle in and manage time on exam day" ;
+    uni:source "OpenStax, College Success, 6.3 Test Taking, Test Day" ;
+    uni:sourceURL "https://openstax.org/books/college-success/pages/6-3-test-taking"^^xsd:anyURI .
+
+uni:KB09 a uni:GuidanceDocument ;
+    rdfs:label "Participate in a large university class" ;
+    uni:applicability "general_guidance" ;
+    uni:applicableTo uni:UniversityAdjustment ;
+    uni:description "If a large lecture makes it difficult to ask questions, write down one point that was unclear. Ask the lecturer which discussion channel to use or whether you can arrange a short meeting." ;
+    uni:resourceTitle "Participate in a large university class" ;
+    uni:source "OpenStax, College Success, 2.7 The Hidden Curriculum" ;
+    uni:sourceURL "https://openstax.org/books/college-success/pages/2-7-the-hidden-curriculum"^^xsd:anyURI .
+
+uni:KB10 a uni:GuidanceDocument ;
+    rdfs:label "Find tutoring or financial support" ;
+    uni:applicability "general_guidance" ;
+    uni:applicableTo uni:StudentSupport ;
+    uni:description "If you are stuck on coursework, ask student support whether peer or staff tutoring is available. Bring a problem you have attempted, point to the step you find difficult and practise a similar problem yourself." ;
+    uni:resourceTitle "Find tutoring or financial support" ;
+    uni:source "OpenStax, College Success, 1.3 College Culture and Expectations, Table 1.5" ;
+    uni:sourceURL "https://openstax.org/books/college-success/pages/1-3-college-culture-and-expectations"^^xsd:anyURI .
+
+uni:TimeManagement a uni:AcademicConcern ;
+    rdfs:label "Managing time and deadlines" ;
+    uni:phrase "deadlines",
+        "manage my time",
+        "plan my time",
+        "same week",
+        "study schedule",
+        "time management" ;
+    uni:recommendsResource uni:KB01,
+        uni:KB06 ;
+    uni:supportedBy uni:KB01,
+        uni:KB06 .
+
+uni:UniversityAdjustment a uni:WellbeingConcern ;
+    rdfs:label "Adjusting to university" ;
+    uni:phrase "feel isolated",
+        "first semester",
+        "lonely",
+        "make friends",
+        "new to university",
+        "settling in" ;
+    uni:recommendsResource uni:KB04,
+        uni:KB09 ;
+    uni:supportedBy uni:KB04,
+        uni:KB09 .
+
+uni:AcademicConcern a owl:Class ;
+    rdfs:subClassOf uni:StudentConcern .
+
+uni:ReferralService a owl:Class ;
+    rdfs:subClassOf uni:SupportResource .
+
+uni:StudentRequest a owl:Class .
+
+uni:StudyPlanning a uni:AcademicConcern ;
+    rdfs:label "Learning and recall" ;
+    uni:phrase "can't remember",
+        "cannot remember",
+        "forget what i read",
+        "recall",
+        "revision",
+        "study plan",
+        "study tips" ;
+    uni:recommendsResource uni:KB02,
+        uni:KB07 ;
+    uni:supportedBy uni:KB02,
+        uni:KB07 .
+
+uni:WellbeingConcern a owl:Class ;
+    rdfs:subClassOf uni:StudentConcern .
+
+uni:supportedBy a owl:ObjectProperty ;
+    rdfs:domain uni:StudentConcern ;
+    rdfs:range uni:SupportResource .
+
+uni:StudentSupport a uni:StudentConcern ;
+    rdfs:label "Finding student support" ;
+    uni:phrase "academic advice",
+        "student services",
+        "student support",
+        "tutoring" ;
+    uni:recommendsResource uni:KB05,
+        uni:KB10 ;
+    uni:supportedBy uni:KB05,
+        uni:KB10 .
+
+uni:SupportResource a owl:Class .
+
+uni:GuidanceDocument a owl:Class ;
+    rdfs:subClassOf uni:SupportResource .
+
+uni:StudentConcern a owl:Class .
+
