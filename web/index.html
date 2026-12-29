@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="token" content="__TOKEN__"><title>UniCare AI · Student support</title>
+<link rel="stylesheet" href="/app.css"><script defer nonce="__NONCE__" src="/app.js"></script></head>
+<body>
+<div id="shade" hidden></div>
+<aside id="rail" aria-label="Sidebar">
+<div class="brand"><svg width="39" height="39" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="14" r="10" fill="#efa05f"/><path d="M1 17Q19 17 24 39Q4 38 1 17" fill="#57947d"/><path d="M43 13Q25 15 22 39Q42 34 43 13" fill="#155547"/><path d="M5 22Q16 28 21 39M38 19Q26 29 24 39" stroke="#fffaf2" fill="none" stroke-width="1.6"/></svg><span>UniCare <i>AI</i></span><button class="icon mobile" id="closeRail" data-i="x" aria-label="Close menu"></button></div>
+<button id="new" class="solid" data-i="plus">New chat</button>
+<nav><button id="library" data-i="book">Student guides</button><button id="saved" data-i="bookmark">Saved guides <small id="total">0</small></button>
+<button id="rest" data-i="wind">Breathing break</button><button id="about" data-i="info">How it works</button></nav>
+<div class="section">Recent chats<button id="clear" hidden>Clear</button></div><div id="recents"></div>
+<div class="base"><button id="account"></button></div>
+</aside>
+<main>
+<canvas id="land" aria-hidden="true"></canvas>
+<header><button class="pill mobile" id="menu" data-i="menu" aria-label="Open menu"></button>
+<button class="pill" id="status"><span class="dot"></span><span id="state">Checking models</span></button>
+<div class="grow"></div><button id="motion" class="pill" aria-label="Pause animation"></button><button class="pill" id="urgent" data-i="heart">Urgent help</button></header>
+<div class="view" id="view">
+<section id="intro">
+<div class="eyebrow"><span></span><b class="tiny">UNICARE AI</b><b class="wide">STUDENT SUPPORT</b><span></span></div>
+<h1>What’s on your mind?</h1>
+<p>From study plans to campus life, let’s take it one step at a time.</p>
+</section>
+<section id="thread" aria-label="Conversation" aria-live="polite" hidden></section>
+<form id="composer">
+<textarea id="q" aria-label="Your question" maxlength="600" rows="2" placeholder="Ask about your studies, exams or campus life…" required></textarea>
+<div class="row"><span class="hint" data-i="lock">Fictional details only. Leave out names and IDs.</span><span id="count">0 / 600</span><button class="send" data-i="up" aria-label="Send question"></button></div>
+</form>
+<div id="cards"></div>
+</div>
+<footer>General guidance only. UniCare AI can make mistakes.</footer>
+</main>
+<dialog id="modal" aria-labelledby="title"><div class="bar"><h2 id="title"></h2><button class="icon" data-i="x" id="close" aria-label="Close"></button></div><div id="body"></div><p role="alert" id="error"></p></dialog>
+</body></html>

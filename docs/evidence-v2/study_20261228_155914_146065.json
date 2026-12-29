@@ -1,0 +1,183 @@
+{
+  "question": "I forget what I read when revising for an exam. How can I practise recall?",
+  "embedding_model": "all-minilm:22m",
+  "model": "gemma3:1b",
+  "min_cosine": 0.35,
+  "k": 2,
+  "ordinary": {
+    "mode": "Ordinary RAG",
+    "route": {
+      "concerns": [],
+      "document_ids": [],
+      "services": [],
+      "paths": []
+    },
+    "referrals": [],
+    "pool_size": 20,
+    "hits": [
+      {
+        "chunk_id": "KB02-02",
+        "document_id": "KB02",
+        "title": "Remember material after reading",
+        "concern": "StudyPlanning",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 6.2 Studying",
+        "source_url": "https://openstax.org/books/college-success/pages/6-2-studying",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "Spread revision across several days. For example, study one concept today, recall it tomorrow and revisit it later in the week. Mix different types of practice problems so you have to decide which method fits each one.",
+        "tasks": [],
+        "score": 0.7371206698002071
+      },
+      {
+        "chunk_id": "KB02-01",
+        "document_id": "KB02",
+        "title": "Remember material after reading",
+        "concern": "StudyPlanning",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 6.2 Studying",
+        "source_url": "https://openstax.org/books/college-success/pages/6-2-studying",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "If you recognise an answer in your notes but cannot recall it in a test, close the notes and try a question from memory. Check the answer, mark the missing step and try again without looking.",
+        "tasks": [],
+        "score": 0.6656230600929554
+      }
+    ],
+    "context": [
+      {
+        "chunk_id": "KB02-02",
+        "document_id": "KB02",
+        "title": "Remember material after reading",
+        "concern": "StudyPlanning",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 6.2 Studying",
+        "source_url": "https://openstax.org/books/college-success/pages/6-2-studying",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "Spread revision across several days. For example, study one concept today, recall it tomorrow and revisit it later in the week. Mix different types of practice problems so you have to decide which method fits each one.",
+        "tasks": [],
+        "score": 0.7371206698002071
+      },
+      {
+        "chunk_id": "KB02-01",
+        "document_id": "KB02",
+        "title": "Remember material after reading",
+        "concern": "StudyPlanning",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 6.2 Studying",
+        "source_url": "https://openstax.org/books/college-success/pages/6-2-studying",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "If you recognise an answer in your notes but cannot recall it in a test, close the notes and try a question from memory. Check the answer, mark the missing step and try again without looking.",
+        "tasks": [],
+        "score": 0.6656230600929554
+      }
+    ],
+    "model_called": true,
+    "status": "generated",
+    "answer": "Practice recall regularly. Mix up different types of questions and try to remember them without looking at your notes. If you get stuck, go back and review the material.",
+    "raw_generation": "Practice recall regularly. Mix up different types of questions and try to remember them without looking at your notes. If you get stuck, go back and review the material."
+  },
+  "ontology": {
+    "mode": "Ontology RAG",
+    "route": {
+      "concerns": [
+        "StudyPlanning"
+      ],
+      "document_ids": [
+        "KB02",
+        "KB07"
+      ],
+      "services": [],
+      "paths": [
+        "Request --hasConcern--> StudyPlanning --recommendsResource--> KB02",
+        "Request --hasConcern--> StudyPlanning --recommendsResource--> KB07"
+      ]
+    },
+    "referrals": [],
+    "pool_size": 4,
+    "hits": [
+      {
+        "chunk_id": "KB02-02",
+        "document_id": "KB02",
+        "title": "Remember material after reading",
+        "concern": "StudyPlanning",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 6.2 Studying",
+        "source_url": "https://openstax.org/books/college-success/pages/6-2-studying",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "Spread revision across several days. For example, study one concept today, recall it tomorrow and revisit it later in the week. Mix different types of practice problems so you have to decide which method fits each one.",
+        "tasks": [],
+        "score": 0.7371206698002071
+      },
+      {
+        "chunk_id": "KB02-01",
+        "document_id": "KB02",
+        "title": "Remember material after reading",
+        "concern": "StudyPlanning",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 6.2 Studying",
+        "source_url": "https://openstax.org/books/college-success/pages/6-2-studying",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "If you recognise an answer in your notes but cannot recall it in a test, close the notes and try a question from memory. Check the answer, mark the missing step and try again without looking.",
+        "tasks": [],
+        "score": 0.6656230600929554
+      }
+    ],
+    "context": [
+      {
+        "chunk_id": "KB02-02",
+        "document_id": "KB02",
+        "title": "Remember material after reading",
+        "concern": "StudyPlanning",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 6.2 Studying",
+        "source_url": "https://openstax.org/books/college-success/pages/6-2-studying",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "Spread revision across several days. For example, study one concept today, recall it tomorrow and revisit it later in the week. Mix different types of practice problems so you have to decide which method fits each one.",
+        "tasks": [],
+        "score": 0.7371206698002071
+      },
+      {
+        "chunk_id": "KB02-01",
+        "document_id": "KB02",
+        "title": "Remember material after reading",
+        "concern": "StudyPlanning",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 6.2 Studying",
+        "source_url": "https://openstax.org/books/college-success/pages/6-2-studying",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "If you recognise an answer in your notes but cannot recall it in a test, close the notes and try a question from memory. Check the answer, mark the missing step and try again without looking.",
+        "tasks": [],
+        "score": 0.6656230600929554
+      }
+    ],
+    "model_called": true,
+    "status": "generated",
+    "answer": "Practice recall by revisiting notes, mixing different types of questions.",
+    "raw_generation": "Practice recall by revisiting notes, mixing different types of questions.",
+    "presentation": "Gemma"
+  },
+  "run_utc": "2026-12-28T15:59:14.146065+00:00"
+}

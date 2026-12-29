@@ -1,0 +1,179 @@
+{
+  "question": "My funding no longer covers my study costs. Who can explain financial assistance?",
+  "embedding_model": "all-minilm:22m",
+  "model": "gemma3:1b",
+  "min_cosine": 0.35,
+  "k": 2,
+  "ordinary": {
+    "mode": "Ordinary RAG",
+    "route": {
+      "concerns": [],
+      "document_ids": [],
+      "services": [],
+      "paths": []
+    },
+    "referrals": [],
+    "pool_size": 20,
+    "hits": [
+      {
+        "chunk_id": "KB10-02",
+        "document_id": "KB10",
+        "title": "Find tutoring or financial support",
+        "concern": "StudentSupport",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 1.3 College Culture and Expectations, Table 1.5",
+        "source_url": "https://openstax.org/books/college-success/pages/1-3-college-culture-and-expectations",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "If your funding no longer covers study costs, ask student services who can explain financial assistance options. Check eligibility and application rules with the institution. This guide does not confirm any award or entitlement.",
+        "tasks": [
+          "funding"
+        ],
+        "score": 0.7663918235232473
+      },
+      {
+        "chunk_id": "KB10-01",
+        "document_id": "KB10",
+        "title": "Find tutoring or financial support",
+        "concern": "StudentSupport",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 1.3 College Culture and Expectations, Table 1.5",
+        "source_url": "https://openstax.org/books/college-success/pages/1-3-college-culture-and-expectations",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "If you are stuck on coursework, ask student support whether peer or staff tutoring is available. Bring a problem you have attempted, point to the step you find difficult and practise a similar problem yourself.",
+        "tasks": [
+          "tutoring"
+        ],
+        "score": 0.4283221223478987
+      }
+    ],
+    "context": [
+      {
+        "chunk_id": "KB10-02",
+        "document_id": "KB10",
+        "title": "Find tutoring or financial support",
+        "concern": "StudentSupport",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 1.3 College Culture and Expectations, Table 1.5",
+        "source_url": "https://openstax.org/books/college-success/pages/1-3-college-culture-and-expectations",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "If your funding no longer covers study costs, ask student services who can explain financial assistance options. Check eligibility and application rules with the institution. This guide does not confirm any award or entitlement.",
+        "tasks": [
+          "funding"
+        ],
+        "score": 0.7663918235232473
+      },
+      {
+        "chunk_id": "KB10-01",
+        "document_id": "KB10",
+        "title": "Find tutoring or financial support",
+        "concern": "StudentSupport",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 1.3 College Culture and Expectations, Table 1.5",
+        "source_url": "https://openstax.org/books/college-success/pages/1-3-college-culture-and-expectations",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "If you are stuck on coursework, ask student support whether peer or staff tutoring is available. Bring a problem you have attempted, point to the step you find difficult and practise a similar problem yourself.",
+        "tasks": [
+          "tutoring"
+        ],
+        "score": 0.4283221223478987
+      }
+    ],
+    "model_called": true,
+    "status": "generated",
+    "answer": "Ask student services for financial assistance. They can explain options and eligibility requirements. Check if you qualify for aid.\n\nPractical actions:\n1. Contact student services.\n2. Review eligibility criteria.\n3. Practice similar problems.",
+    "raw_generation": "Ask student services for financial assistance. They can explain options and eligibility requirements. Check if you qualify for aid.\n\nPractical actions:\n1. Contact student services.\n2. Review eligibility criteria.\n3. Practice similar problems."
+  },
+  "ontology": {
+    "mode": "Ontology RAG",
+    "route": {
+      "concerns": [
+        "FinancialSupport"
+      ],
+      "document_ids": [
+        "KB10"
+      ],
+      "services": [],
+      "paths": [
+        "Request --hasConcern--> FinancialSupport --recommendsResource--> KB10"
+      ]
+    },
+    "referrals": [],
+    "pool_size": 2,
+    "hits": [
+      {
+        "chunk_id": "KB10-02",
+        "document_id": "KB10",
+        "title": "Find tutoring or financial support",
+        "concern": "StudentSupport",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 1.3 College Culture and Expectations, Table 1.5",
+        "source_url": "https://openstax.org/books/college-success/pages/1-3-college-culture-and-expectations",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "If your funding no longer covers study costs, ask student services who can explain financial assistance options. Check eligibility and application rules with the institution. This guide does not confirm any award or entitlement.",
+        "tasks": [
+          "funding"
+        ],
+        "score": 0.7663918235232473
+      },
+      {
+        "chunk_id": "KB10-01",
+        "document_id": "KB10",
+        "title": "Find tutoring or financial support",
+        "concern": "StudentSupport",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 1.3 College Culture and Expectations, Table 1.5",
+        "source_url": "https://openstax.org/books/college-success/pages/1-3-college-culture-and-expectations",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "If you are stuck on coursework, ask student support whether peer or staff tutoring is available. Bring a problem you have attempted, point to the step you find difficult and practise a similar problem yourself.",
+        "tasks": [
+          "tutoring"
+        ],
+        "score": 0.4283221223478987
+      }
+    ],
+    "context": [
+      {
+        "chunk_id": "KB10-02",
+        "document_id": "KB10",
+        "title": "Find tutoring or financial support",
+        "concern": "StudentSupport",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 1.3 College Culture and Expectations, Table 1.5",
+        "source_url": "https://openstax.org/books/college-success/pages/1-3-college-culture-and-expectations",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "If your funding no longer covers study costs, ask student services who can explain financial assistance options. Check eligibility and application rules with the institution. This guide does not confirm any award or entitlement.",
+        "tasks": [
+          "funding"
+        ],
+        "score": 0.7663918235232473
+      }
+    ],
+    "model_called": true,
+    "status": "generated",
+    "answer": "Ask student services. They can help you understand how to obtain financial assistance. Contact student services. Review eligibility requirements. Inquire about application processes.",
+    "raw_generation": "Ask student services. They can help you understand how to obtain financial assistance. \n\n**Practical Actions:**\n\n1.  Contact student services.\n2.  Review eligibility requirements.\n3.  Inquire about application processes.",
+    "presentation": "Gemma"
+  },
+  "run_utc": "2026-12-28T15:51:30.305943+00:00"
+}

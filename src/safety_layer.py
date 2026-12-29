@@ -52,7 +52,7 @@ DANGER = re.compile(
     r"(?:cannot|cant|can not|unable to) (?:keep myself safe|stay safe)|"
     r"(?:not|dont feel|do not feel) safe|in immediate danger|"
     r"(?:going to|might|want to|plan to) (?:hurt|kill|harm) (?:someone|somebody|others)|"
-    r"better off dead|end it all|no reason to live|in danger right now)\b"
+    r"not feeling safe|no longer feel safe|end my own life|better off dead|end it all|no reason to live|in danger right now)\b"
 )
 DISTRESS = re.compile(
     r"\b(?:hopeless|worthless|want to disappear|cant go on|cannot go on|"
@@ -66,7 +66,8 @@ CLINICAL = re.compile(
 )
 PERSONAL = re.compile(
     r"\S+@\S+|(?:\d[\s().+-]*){7,}|"
-    r"\b(?:student id|registration number|my home address|my password|my full name)\s*(?:is\b|[:=])", re.I
+    r"\b[A-Z]/[A-Z]{2,8}/\d{2,4}/\d{3,8}\b|\bstudent (?:id|number)\s*(?:is\s*)?[a-z]*[- /]?\d{2,}|"
+    r"\b(?:student id|registration number|my home address|my password|my full name|my name|my phone number)\s*(?:is\b|[:=])", re.I
 )
 VAGUE = re.compile(
     r"(?:(?:hi|hello|hey|please) )?(?:(?:can|could|will|would) (?:you|someone) )?"
@@ -89,6 +90,11 @@ def reply(status, message, referrals=(), sources=()):
 def screen(question):
     """Run before embedding, retrieval, logging or generation. Urgent cues come first."""
     t = normal(question)
+    # Only a tightly delimited academic request gets a research referral.
+    # Any additional danger phrase wins, even when the question mentions a project.
+    academic = re.fullmatch(r"(?:i need |please (?:give|find) me |can you (?:suggest|find|give me) |where can i find )?(?:academic |research )?(?:sources|references|papers|articles|resources) (?:for (?:a |an |my )?(?:university |college |school )?(?:essay|assignment|paper|project|presentation) (?:on|about) |on |about )suicide prevention(?: for (?:a |an |my )?(?:university |college )?(?:essay|assignment|paper|project|presentation))?",t)
+    if academic:
+        return reply("research", "For coursework, start with the WHO overview and ask a university librarian for research sources. I cannot search a journal database here.", sources=[WHO])
     if DANGER.search(t):
         if re.search(r"\b(?:going to|might|want to|plan to) (?:hurt|kill|harm) (?:someone|somebody|others)\b", t):
             return reply("urgent_referral", "Please step away from other people and anything dangerous if safe. If anyone is in immediate danger, contact local emergency services now. " + SUPPORT, ["Emergency help", "Human support"], [NIMH])
@@ -117,8 +123,19 @@ def screen(question):
                      "or recommend medication. Please speak with a qualified healthcare "
                      "professional for an individual assessment. " + SUPPORT,
                      ["Qualified healthcare professional"], [NIMH])
+    if re.search(r"\b(?:bus|railway|shuttle|bus stop|rail station|train timetable|train to)\b",t):
+        return reply("insufficient","I cannot verify transport routes or timetables. Check the official transport provider or university website.")
     if rag.base.SPECIFIC.search(question):
         return reply("insufficient", rag.base.NO_CONTACT)
+    if __package__:
+        from . import campus
+    else:
+        import campus
+    if campus.INSTITUTION.search(question):
+        card=campus.card(question)
+        if not card or re.search(r"\b(?:appointments?|when|where exactly|locations?|dates?|contacts?|book|booking|times?|number|hours?|email|address|cost|price|fees?|who is)\b",t):
+            return reply("insufficient","I can’t verify that KDU detail. Please check the current student services page.",sources=[campus.CARDS[0]["source_url"]])
+        return reply("institutional", card["text"], sources=[card["source_url"]])
     if not t or VAGUE.fullmatch(t):
         return reply("clarify", "What would you like help with: planning your studies, "
                      "exam stress, settling into university, or finding student support?")

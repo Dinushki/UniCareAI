@@ -71,6 +71,18 @@ uni:CourseChoice a uni:AcademicConcern ;
     uni:requiresReferral uni:AcademicAdvising ;
     uni:supportedBy uni:AcademicAdvising .
 
+uni:FinancialSupport a uni:StudentConcern ;
+    rdfs:label "Finding financial guidance" ;
+    uni:phrase "bursary",
+        "financial aid",
+        "financial assistance",
+        "financial support",
+        "funding",
+        "scholarship",
+        "study costs" ;
+    uni:recommendsResource uni:KB10 ;
+    uni:supportedBy uni:KB10 .
+
 uni:AcademicAdvising a uni:ReferralService ;
     rdfs:label "Academic advising" ;
     uni:applicability "General service type. Confirm local availability and eligibility." ;
@@ -82,7 +94,11 @@ uni:AcademicAdvising a uni:ReferralService ;
 
 uni:CounsellingRequest a uni:WellbeingConcern ;
     rdfs:label "Request to speak to a counsellor" ;
-    uni:phrase "find counseling",
+    uni:phrase "counseling",
+        "counselling",
+        "counsellor",
+        "counselor",
+        "find counseling",
         "find counselling",
         "see a counsellor",
         "speak to a counsellor",
@@ -195,21 +211,17 @@ uni:KB09 a uni:GuidanceDocument ;
     uni:source "OpenStax, College Success, 2.7 The Hidden Curriculum" ;
     uni:sourceURL "https://openstax.org/books/college-success/pages/2-7-the-hidden-curriculum"^^xsd:anyURI .
 
-uni:KB10 a uni:GuidanceDocument ;
-    rdfs:label "Find tutoring or financial support" ;
-    uni:applicability "general_guidance" ;
-    uni:applicableTo uni:StudentSupport ;
-    uni:description "If you are stuck on coursework, ask student support whether peer or staff tutoring is available. Bring a problem you have attempted, point to the step you find difficult and practise a similar problem yourself." ;
-    uni:resourceTitle "Find tutoring or financial support" ;
-    uni:source "OpenStax, College Success, 1.3 College Culture and Expectations, Table 1.5" ;
-    uni:sourceURL "https://openstax.org/books/college-success/pages/1-3-college-culture-and-expectations"^^xsd:anyURI .
-
 uni:TimeManagement a uni:AcademicConcern ;
     rdfs:label "Managing time and deadlines" ;
     uni:phrase "deadlines",
         "manage my time",
         "plan my time",
+        "procrastinating",
+        "procrastination",
+        "put off",
+        "putting off",
         "same week",
+        "stay accountable",
         "study schedule",
         "time management" ;
     uni:recommendsResource uni:KB01,
@@ -242,7 +254,9 @@ uni:StudyPlanning a uni:AcademicConcern ;
     rdfs:label "Learning and recall" ;
     uni:phrase "can't remember",
         "cannot remember",
+        "cornell",
         "forget what i read",
+        "lecture notes",
         "recall",
         "revision",
         "study plan",
@@ -258,6 +272,16 @@ uni:WellbeingConcern a owl:Class ;
 uni:supportedBy a owl:ObjectProperty ;
     rdfs:domain uni:StudentConcern ;
     rdfs:range uni:SupportResource .
+
+uni:KB10 a uni:GuidanceDocument ;
+    rdfs:label "Find tutoring or financial support" ;
+    uni:applicability "general_guidance" ;
+    uni:applicableTo uni:FinancialSupport,
+        uni:StudentSupport ;
+    uni:description "If you are stuck on coursework, ask student support whether peer or staff tutoring is available. Bring a problem you have attempted, point to the step you find difficult and practise a similar problem yourself." ;
+    uni:resourceTitle "Find tutoring or financial support" ;
+    uni:source "OpenStax, College Success, 1.3 College Culture and Expectations, Table 1.5" ;
+    uni:sourceURL "https://openstax.org/books/college-success/pages/1-3-college-culture-and-expectations"^^xsd:anyURI .
 
 uni:StudentSupport a uni:StudentConcern ;
     rdfs:label "Finding student support" ;

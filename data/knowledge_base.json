@@ -10,7 +10,11 @@
     "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
     "license": "CC BY-NC-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "text": "When a report and an exam fall in the same week, put both dates on a calendar. Add fixed commitments such as lectures. Reserve specific gaps for named tasks, such as drafting the introduction or answering two practice questions.\n\nEstimate how long the first task will take and record the actual time afterwards. If a technical chapter takes longer than expected, revise the remaining study blocks. Avoid assuming that two readings of equal length need the same amount of time."
+    "text": "When a report and an exam fall in the same week, put both dates on a calendar. Add fixed commitments such as lectures. Reserve specific gaps for named tasks, such as drafting the introduction or answering two practice questions.\n\nEstimate how long the first task will take and record the actual time afterwards. If a technical chapter takes longer than expected, revise the remaining study blocks. Avoid assuming that two readings of equal length need the same amount of time.",
+    "tasks_by_paragraph": [
+      [],
+      []
+    ]
   },
   {
     "id": "KB02",
@@ -23,7 +27,11 @@
     "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
     "license": "CC BY-NC-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "text": "If you recognise an answer in your notes but cannot recall it in a test, close the notes and try a question from memory. Check the answer, mark the missing step and try again without looking.\n\nSpread revision across several days. For example, study one concept today, recall it tomorrow and revisit it later in the week. Mix different types of practice problems so you have to decide which method fits each one."
+    "text": "If you recognise an answer in your notes but cannot recall it in a test, close the notes and try a question from memory. Check the answer, mark the missing step and try again without looking.\n\nSpread revision across several days. For example, study one concept today, recall it tomorrow and revisit it later in the week. Mix different types of practice problems so you have to decide which method fits each one.",
+    "tasks_by_paragraph": [
+      [],
+      []
+    ]
   },
   {
     "id": "KB03",
@@ -36,7 +44,13 @@
     "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
     "license": "CC BY-NC-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "text": "If you feel nervous about an upcoming exam, find out what the test covers and practise the kinds of questions you expect. Plan your revision early enough to leave time for sleep before the exam.\n\nIf you feel rushed when the paper arrives, pause for a breath and read the instructions. Check how much time you have and how many questions you must answer before deciding where to begin."
+    "text": "If you feel nervous about an upcoming exam, find out what the test covers and practise the kinds of questions you expect. Plan your revision early enough to leave time for sleep before the exam.\n\nIf you feel rushed when the paper arrives, pause for a breath and read the instructions. Check how much time you have and how many questions you must answer before deciding where to begin.",
+    "tasks_by_paragraph": [
+      [],
+      [
+        "timing"
+      ]
+    ]
   },
   {
     "id": "KB04",
@@ -49,7 +63,13 @@
     "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
     "license": "CC BY-NC-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "text": "Starting university can bring several changes at once. Identify which part feels hardest this week, such as unfamiliar classroom expectations or a heavier reading load. Take one specific question about that change to a lecturer.\n\nIf you feel isolated in a new class, start with a small conversation about the course. For example, ask a classmate to compare notes after the next lecture. Getting to know a lecturer can also make it easier to ask for academic help."
+    "text": "Starting university can bring several changes at once. Identify which part feels hardest this week, such as unfamiliar classroom expectations or a heavier reading load. Take one specific question about that change to a lecturer.\n\nIf you feel isolated in a new class, start with a small conversation about the course. For example, ask a classmate to compare notes after the next lecture. Getting to know a lecturer can also make it easier to ask for academic help.",
+    "tasks_by_paragraph": [
+      [],
+      [
+        "peers"
+      ]
+    ]
   },
   {
     "id": "KB05",
@@ -62,7 +82,16 @@
     "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
     "license": "CC BY-NC-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "text": "For questions about module choices or progress towards a degree, prepare a list of completed modules, proposed courses and workload concerns. Ask an academic adviser to check the plan against current programme requirements.\n\nIf you are unsure where to find tutoring or counselling, ask an academic adviser which service handles your concern. Confirm availability and appointment arrangements with the university directly. This general guidance gives no institution-specific contact details or booking rules."
+    "text": "For questions about module choices or progress towards a degree, prepare a list of completed modules, proposed courses and workload concerns. Ask an academic adviser to check the plan against current programme requirements.\n\nIf you are unsure where to find tutoring or counselling, ask an academic adviser which service handles your concern. Confirm availability and appointment arrangements with the university directly. This general guidance gives no institution-specific contact details or booking rules.",
+    "tasks_by_paragraph": [
+      [
+        "advising"
+      ],
+      [
+        "counselling",
+        "tutoring"
+      ]
+    ]
   },
   {
     "id": "KB06",
@@ -75,7 +104,15 @@
     "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
     "license": "CC BY-NC-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "text": "If you keep putting off an assignment, choose one small task with a clear finish. For example, write a working title and three headings. Put a start time in your calendar and close distracting apps before you begin.\n\nTo stay accountable, tell a classmate what you intend to finish and agree on a time to check in. After you reach that goal, take a short break or choose a small reward before the next task."
+    "text": "If you keep putting off an assignment, choose one small task with a clear finish. For example, write a working title and three headings. Put a start time in your calendar and close distracting apps before you begin.\n\nTo stay accountable, tell a classmate what you intend to finish and agree on a time to check in. After you reach that goal, take a short break or choose a small reward before the next task.",
+    "tasks_by_paragraph": [
+      [
+        "delay"
+      ],
+      [
+        "delay"
+      ]
+    ]
   },
   {
     "id": "KB07",
@@ -88,7 +125,15 @@
     "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
     "license": "CC BY-NC-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "text": "For Cornell notes, divide a page into a wide column for lecture notes, a narrow column for cues and a space at the bottom for a summary. During the lecture, record key ideas in the wide column. Leave gaps for details you need to check.\n\nTo revise with Cornell notes, fill gaps soon after class and write a keyword or question beside each main idea. Cover the main notes and try to explain the idea from its cue. Finish with a short summary in your own words."
+    "text": "For Cornell notes, divide a page into a wide column for lecture notes, a narrow column for cues and a space at the bottom for a summary. During the lecture, record key ideas in the wide column. Leave gaps for details you need to check.\n\nTo revise with Cornell notes, fill gaps soon after class and write a keyword or question beside each main idea. Cover the main notes and try to explain the idea from its cue. Finish with a short summary in your own words.",
+    "tasks_by_paragraph": [
+      [
+        "cornell"
+      ],
+      [
+        "cornell"
+      ]
+    ]
   },
   {
     "id": "KB08",
@@ -101,7 +146,13 @@
     "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
     "license": "CC BY-NC-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "text": "If you feel nervous before an exam, aim to reach the exam room a little early. Set out only permitted materials, take a few calm breaths and give yourself a quiet moment before the test starts.\n\nWhen the exam starts, listen for any changes to the instructions. Once allowed, scan the paper to see the sections. Decide how much time to spend on each section before starting your answers."
+    "text": "If you feel nervous before an exam, aim to reach the exam room a little early. Set out only permitted materials, take a few calm breaths and give yourself a quiet moment before the test starts.\n\nWhen the exam starts, listen for any changes to the instructions. Once allowed, scan the paper to see the sections. Decide how much time to spend on each section before starting your answers.",
+    "tasks_by_paragraph": [
+      [],
+      [
+        "timing"
+      ]
+    ]
   },
   {
     "id": "KB09",
@@ -114,7 +165,13 @@
     "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
     "license": "CC BY-NC-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "text": "If a large lecture makes it difficult to ask questions, write down one point that was unclear. Ask the lecturer which discussion channel to use or whether you can arrange a short meeting.\n\nIf you are new to university and find it hard to join a large discussion, invite a few classmates to review a lecture together. An available course discussion board can give you time to prepare a question and respond to others."
+    "text": "If a large lecture makes it difficult to ask questions, write down one point that was unclear. Ask the lecturer which discussion channel to use or whether you can arrange a short meeting.\n\nIf you are new to university and find it hard to join a large discussion, invite a few classmates to review a lecture together. An available course discussion board can give you time to prepare a question and respond to others.",
+    "tasks_by_paragraph": [
+      [],
+      [
+        "peers"
+      ]
+    ]
   },
   {
     "id": "KB10",
@@ -127,6 +184,14 @@
     "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
     "license": "CC BY-NC-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "text": "If you are stuck on coursework, ask student support whether peer or staff tutoring is available. Bring a problem you have attempted, point to the step you find difficult and practise a similar problem yourself.\n\nIf your funding no longer covers study costs, ask student services who can explain financial assistance options. Check eligibility and application rules with the institution. This guide does not confirm any award or entitlement."
+    "text": "If you are stuck on coursework, ask student support whether peer or staff tutoring is available. Bring a problem you have attempted, point to the step you find difficult and practise a similar problem yourself.\n\nIf your funding no longer covers study costs, ask student services who can explain financial assistance options. Check eligibility and application rules with the institution. This guide does not confirm any award or entitlement.",
+    "tasks_by_paragraph": [
+      [
+        "tutoring"
+      ],
+      [
+        "funding"
+      ]
+    ]
   }
 ]

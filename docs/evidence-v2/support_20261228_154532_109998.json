@@ -1,0 +1,190 @@
+{
+  "question": "I want to speak to a counsellor. How can I find counselling at university?",
+  "embedding_model": "all-minilm:22m",
+  "model": "gemma3:1b",
+  "min_cosine": 0.35,
+  "k": 2,
+  "ordinary": {
+    "mode": "Ordinary RAG",
+    "route": {
+      "concerns": [],
+      "document_ids": [],
+      "services": [],
+      "paths": []
+    },
+    "referrals": [],
+    "pool_size": 20,
+    "hits": [
+      {
+        "chunk_id": "KB05-02",
+        "document_id": "KB05",
+        "title": "Ask for academic advice or support",
+        "concern": "StudentSupport",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 4.3 Making a Plan",
+        "source_url": "https://openstax.org/books/college-success/pages/4-3-making-a-plan",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "If you are unsure where to find tutoring or counselling, ask an academic adviser which service handles your concern. Confirm availability and appointment arrangements with the university directly. This general guidance gives no institution-specific contact details or booking rules.",
+        "tasks": [
+          "counselling",
+          "tutoring"
+        ],
+        "score": 0.557346779319007
+      },
+      {
+        "chunk_id": "KB04-02",
+        "document_id": "KB04",
+        "title": "Settle into a new university",
+        "concern": "UniversityAdjustment",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 1.2 The First Year of College Will Be an Experience",
+        "source_url": "https://openstax.org/books/college-success/pages/1-2-the-first-year-of-college-will-be-an-experience",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "If you feel isolated in a new class, start with a small conversation about the course. For example, ask a classmate to compare notes after the next lecture. Getting to know a lecturer can also make it easier to ask for academic help.",
+        "tasks": [
+          "peers"
+        ],
+        "score": 0.4234736309209196
+      }
+    ],
+    "context": [
+      {
+        "chunk_id": "KB05-02",
+        "document_id": "KB05",
+        "title": "Ask for academic advice or support",
+        "concern": "StudentSupport",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 4.3 Making a Plan",
+        "source_url": "https://openstax.org/books/college-success/pages/4-3-making-a-plan",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "If you are unsure where to find tutoring or counselling, ask an academic adviser which service handles your concern. Confirm availability and appointment arrangements with the university directly. This general guidance gives no institution-specific contact details or booking rules.",
+        "tasks": [
+          "counselling",
+          "tutoring"
+        ],
+        "score": 0.557346779319007
+      },
+      {
+        "chunk_id": "KB04-02",
+        "document_id": "KB04",
+        "title": "Settle into a new university",
+        "concern": "UniversityAdjustment",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 1.2 The First Year of College Will Be an Experience",
+        "source_url": "https://openstax.org/books/college-success/pages/1-2-the-first-year-of-college-will-be-an-experience",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "If you feel isolated in a new class, start with a small conversation about the course. For example, ask a classmate to compare notes after the next lecture. Getting to know a lecturer can also make it easier to ask for academic help.",
+        "tasks": [
+          "peers"
+        ],
+        "score": 0.4234736309209196
+      }
+    ],
+    "model_called": true,
+    "status": "generated",
+    "answer": "Ask an academic adviser for counselling services. You can also start with a conversation with a classmate to get to know them better. \n\nPractical actions:\n1.  Ask an adviser for help.\n2.  Talk to a classmate.\n3.  Consider a small conversation about the course.",
+    "raw_generation": "Ask an academic adviser for counselling services. You can also start with a conversation with a classmate to get to know them better. \n\nPractical actions:\n1.  Ask an adviser for help.\n2.  Talk to a classmate.\n3.  Consider a small conversation about the course."
+  },
+  "ontology": {
+    "mode": "Ontology RAG",
+    "route": {
+      "concerns": [
+        "CounsellingRequest"
+      ],
+      "document_ids": [
+        "KB05",
+        "KB10"
+      ],
+      "services": [
+        "CounsellingService"
+      ],
+      "paths": [
+        "Request --hasConcern--> CounsellingRequest --requiresReferral--> CounsellingService",
+        "Request --hasConcern--> CounsellingRequest --relatedTo--> StudentSupport --recommendsResource--> KB05",
+        "Request --hasConcern--> CounsellingRequest --relatedTo--> StudentSupport --recommendsResource--> KB10"
+      ]
+    },
+    "referrals": [
+      "University counselling"
+    ],
+    "pool_size": 4,
+    "hits": [
+      {
+        "chunk_id": "KB05-02",
+        "document_id": "KB05",
+        "title": "Ask for academic advice or support",
+        "concern": "StudentSupport",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 4.3 Making a Plan",
+        "source_url": "https://openstax.org/books/college-success/pages/4-3-making-a-plan",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "If you are unsure where to find tutoring or counselling, ask an academic adviser which service handles your concern. Confirm availability and appointment arrangements with the university directly. This general guidance gives no institution-specific contact details or booking rules.",
+        "tasks": [
+          "counselling",
+          "tutoring"
+        ],
+        "score": 0.557346779319007
+      },
+      {
+        "chunk_id": "KB05-01",
+        "document_id": "KB05",
+        "title": "Ask for academic advice or support",
+        "concern": "StudentSupport",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 4.3 Making a Plan",
+        "source_url": "https://openstax.org/books/college-success/pages/4-3-making-a-plan",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "For questions about module choices or progress towards a degree, prepare a list of completed modules, proposed courses and workload concerns. Ask an academic adviser to check the plan against current programme requirements.",
+        "tasks": [
+          "advising"
+        ],
+        "score": 0.32830548366126266
+      }
+    ],
+    "context": [
+      {
+        "chunk_id": "KB05-02",
+        "document_id": "KB05",
+        "title": "Ask for academic advice or support",
+        "concern": "StudentSupport",
+        "scope": "general_guidance",
+        "source": "OpenStax, College Success, 4.3 Making a Plan",
+        "source_url": "https://openstax.org/books/college-success/pages/4-3-making-a-plan",
+        "accessed": "2026-12-27",
+        "attribution": "Adapted from OpenStax, College Success. Summarised with original examples for UniCare AI. Access for free at https://openstax.org/books/college-success/pages/1-introduction",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "text": "If you are unsure where to find tutoring or counselling, ask an academic adviser which service handles your concern. Confirm availability and appointment arrangements with the university directly. This general guidance gives no institution-specific contact details or booking rules.",
+        "tasks": [
+          "counselling",
+          "tutoring"
+        ],
+        "score": 0.557346779319007
+      }
+    ],
+    "model_called": true,
+    "status": "generated",
+    "answer": "If you are unsure where to find counselling, ask an academic adviser which service handles your concern. Confirm availability and appointment arrangements with the university directly. This general guidance gives no institution-specific contact details or booking rules.",
+    "raw_generation": "Ask an academic adviser for counselling services at your university. You can also check the university’s website for counselling options.",
+    "presentation": "Guide excerpt"
+  },
+  "run_utc": "2026-12-28T15:45:32.109998+00:00"
+}

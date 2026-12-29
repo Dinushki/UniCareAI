@@ -1,0 +1,20 @@
+digraph support {
+graph [bgcolor="white",pad=.25,ranksep=.43,nodesep=.26, fontname="DejaVu Sans",dpi=150]
+node [fontname="DejaVu Sans",shape=box,style="rounded,filled",color="#bdd4c8",fillcolor="#eff7ef",fontcolor="#133f37",margin=".19,.13",fontsize=13]
+edge [color="#588379",arrowsize=.7,fontname="DejaVu Sans",fontsize=10,fontcolor="#375750"]
+user[label="Student question  ·  Local browser",fillcolor="#174b40",fontcolor="white"]
+screen[label="Check safety, privacy and scope"]
+rules[label="Fixed replies\nClarification, privacy,\nreferral or abstention",fillcolor="#ffeedc"]
+cards[label="KDU information\nSelect a public source card",fillcolor="#ffeedc"]
+graph1[label="RDFLib graph\nFind concerns, guides and referrals"]
+vector[label="MiniLM  ·  384 dimensions\nRank 20 passages by cosine similarity"]
+filter[label="Filter by linked guides and task\nSelect up to two passages at cosine ≥ 0.35"]
+model[label="Local Ollama  ·  Gemma 3 (1B)\nQuestion + evidence + graph context"]
+review[label="Check response and remove repetition\nLabel guide excerpts separately"]
+display[label="Browser  ·  Answer, sources and explanation",fillcolor="#174b40",fontcolor="white"]
+user->screen
+screen->rules;screen->cards;screen->vector[label="General guidance"];screen->graph1
+vector->filter;graph1->filter
+filter->model[label="Evidence available"];filter->rules[label="No evidence",constraint=false]
+model->review;review->display;cards->display;rules->display
+}

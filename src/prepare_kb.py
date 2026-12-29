@@ -28,7 +28,7 @@ def prepare(documents):
         if not doc["source_url"].startswith("https://"):
             raise ValueError(f"Check the source URL for {doc_id}.")
         paragraphs = re.split(r"\n\s*\n", doc["text"].replace("\r\n", "\n").strip())
-        metadata = {k: v for k, v in doc.items() if k not in ("id", "text")}
+        metadata = {k: v for k, v in doc.items() if k not in ("id", "text", "tasks_by_paragraph")}
         for number, paragraph in enumerate(paragraphs, 1):
             text = " ".join(paragraph.split())
             chunks.append({
@@ -36,6 +36,7 @@ def prepare(documents):
                 "document_id": doc_id,
                 **metadata,
                 "text": text,
+                "tasks": doc.get("tasks_by_paragraph", [ [] for _ in paragraphs ])[number-1],
             })
     return chunks
 

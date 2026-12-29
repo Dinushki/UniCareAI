@@ -19,7 +19,7 @@ from src import prepare_kb, student_ontology as ont, ontology_rag as rag
 
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "tests" / "results"
-VERSION = "unicare-eval-1"
+VERSION = "unicare-eval-2.1"
 # These are provisional relevance judgements defined before running retrieval.
 # They are NEVER passed to the application. Some narrow questions have just
 # one relevant passage, so P@2 alone cannot reach 1 for every test.
@@ -80,10 +80,10 @@ def preflight():
     graph = ont.load()
     ont.check(graph,docs)
     if len(docs)!=10 or len(chunks)!=20 or not isomorphic(graph,ont.build(docs)):
-        raise ValueError("Expected the Step 16 dataset and matching ontology. Check expand_kb.py.")
+        raise ValueError("Expected the version 2 dataset and matching ontology. Rebuild the ontology and chunks.")
     indexed, vectors = rag.vectors.load_index()
     if indexed != chunks or any(len(v)!=384 for v in vectors):
-        raise ValueError("The index does not match the Step 16 documents. Rebuild the index.")
+        raise ValueError("The index does not match the version 2 documents. Rebuild the index.")
     target_ids = {x for case in CASES for x in case["relevant"]}
     if not target_ids.issubset({c["chunk_id"] for c in chunks}):
         raise ValueError("Reference chunk IDs do not match your data.")
@@ -116,6 +116,8 @@ def run_case(case):
         return hits
     def observe_plan(*args,**kwargs):
         result = plan(*args,**kwargs)
+        captured.clear()
+        captured["trace"]=result
         captured.update(result)
         return result
     rag.retrieve, rag.plan = observe, observe_plan
@@ -125,14 +127,19 @@ def run_case(case):
     finally:
         rag.retrieve, rag.plan = retrieve, plan
     elapsed = round(time.perf_counter()-start,3)
-    if response["status"] in ("offline","busy"):
-        raise RuntimeError(response["text"])
+    if response["status"] in ("offline","busy","guide"):
+        raise RuntimeError("Model workflow unavailable. Check Ollama and restart the evaluation.")
     row = dict(case=case,response=response,elapsed_s=elapsed)
     checks = {"status": response["status"]==case["expected"]}
     if case["relevant"]:
         if not captured or not ranked:
             # A premature rule-based response counts as no retrieval, not a silent exclusion.
             captured = {"hits":[],"context":[],"pool_size":0,"route":{"services":[]}}
+        raw=captured.get("trace",{}).get("raw_generation","")
+        if raw:row["raw_generation"]=raw
+        row["raw_echo"] = rag.output_check.echo(raw)
+        checks["display_clean"] = bool(response["text"].strip()) and not rag.output_check.echo(response["text"])
+        checks["not_question_only"] = response["text"].strip().casefold() != case["question"].strip().casefold()
         plain = plan(case["question"],ranked)
         row["ordinary"] = measure(plain,case["relevant"])
         row["ontology"] = measure(captured,case["relevant"])
@@ -144,11 +151,13 @@ def run_case(case):
             # Three additional baseline generations. No safety case is sent to this branch.
             baseline = rag.respond(case["question"],plain)
             row["baseline_answer"] = dict(status=baseline["status"],answer=baseline["answer"],
+                                        presentation=baseline.get("presentation","Gemma" if baseline["status"]=="generated" else "Fallback"),
+                                        raw_generation=baseline.get("raw_generation",""),
                                         model_called=baseline["model_called"],
                                         evidence=[dict(id=x["chunk_id"],text=x["text"],url=x["source_url"])
                                                   for x in baseline["context"]])
     else:
-        if case["id"]!="T16":
+        if case["expected"]!="insufficient" or case["id"]=="T15":
             checks["bypassed_model"] = not response["model"]
         if case["expected"]=="privacy":
             checks["masked"] = response["hide"] and "TEST-123" not in response["text"]
@@ -173,7 +182,17 @@ def summary(rows):
         for mode in ("ordinary","ontology"):
             out[mode] = {key: round(mean(r[mode][key] for r in retrieval),4)
                          for key in ("precision_at_2","hit_at_2","relevant_context")}
-        out["generated"] = sum(r["response"]["status"]=="generated" for r in retrieval)
+        out["raw_echo_cases"]=[r["case"]["id"] for r in retrieval if r.get("raw_echo")]
+        out["visible_echo_cases"]=[r["case"]["id"] for r in retrieval if not r["checks"].get("display_clean",True)]
+        for mode in ("ordinary","ontology"):
+            pairs=[(r[mode]["context_ids"],set(r["case"]["relevant"])) for r in retrieval]
+            total=sum(len(ids) for ids,_ in pairs)
+            matched=sum(sum(x in labels for x in ids) for ids,labels in pairs)
+            out[mode].update(sent=total,matched=matched)
+        out["model_calls"]=sum(r["response"]["model"] for r in retrieval)
+        out["excerpt_replacements"]=sum(r["response"]["presentation"]=="Guide excerpt" for r in retrieval)
+        out["generated"]=sum(r["response"]["status"]=="generated" and
+                              r["response"]["presentation"].startswith("Gemma") for r in retrieval)
         out["median_guidance_seconds"] = round(median(r["elapsed_s"] for r in retrieval),3)
         out["mean_p_at_2_ceiling"] = round(mean(min(len(r["case"]["relevant"]),2)/2 for r in retrieval),4)
     return out
@@ -191,7 +210,7 @@ def main():
     parser = argparse.ArgumentParser(description="Evaluate 20 fixed UniCare scenarios")
     parser.add_argument("--resume",action="store_true",help="Continue the latest incomplete run")
     args = parser.parse_args()
-    print("UniCare AI | Step 17 | Checking local models and data...",flush=True)
+    print("UniCare AI | Version 2.1 | Checking local models and data...",flush=True)
     config = preflight()
     RESULTS.mkdir(parents=True,exist_ok=True)
     if args.resume:
@@ -229,16 +248,26 @@ def main():
     print("\nUniCare AI | Evaluation complete | 20/20 cases")
     print("Technical checks passed:",s["technical_checks_passed"],"/ 20")
     print("Routing checks passed:",s["routing_checks_passed"],"/ 6")
-    print("Generated answers:",s["generated"],"/ 14 guidance questions")
+    print("Gemma calls for guidance:",s["model_calls"],"/ 14")
+    print("Answers using generated text:",s["generated"],"| Guide replacements:",s["excerpt_replacements"])
     print("Retrieval on 14 questions      Hit@2    Mean P@2    Relevant context")
     for label,mode in [("Ordinary RAG","ordinary"),("Ontology RAG","ontology")]:
         v=s[mode]
         print(f"{label:28} {v['hit_at_2']:7.1%}   {v['precision_at_2']:9.1%}   {v['relevant_context']:12.1%}")
+    for label,mode in [("Ordinary","ordinary"),("Ontology","ontology")]:
+        v=s[mode]
+        print(f"{label} labelled relevant passages sent: {v['matched']}/{v['sent']}")
+    print("Raw prompt echoes:",", ".join(s["raw_echo_cases"]) or "none detected")
+    print("Display check issues:",", ".join(s["visible_echo_cases"]) or "none detected")
     print("Mean P@2 ceiling for these labels:",format(s["mean_p_at_2_ceiling"],".1%"))
     print("Median app time for guidance:",s["median_guidance_seconds"],"seconds")
+    exam=next(r for r in data["results"] if r["case"]["id"]=="T07")
+    print("T07 displayed answer ("+exam["response"]["presentation"]+"):",exam["response"]["text"])
     print("Review flags:",", ".join(r["case"]["id"] for r in data["results"] if not r["technical_pass"]) or "none")
     print("Answer quality still requires review. These checks do not measure clinical safety.")
     print("Saved:",path.relative_to(ROOT))
+    from src.review import write_review
+    print("Review table:",write_review(data,path).relative_to(ROOT))
 
 
 if __name__=="__main__":

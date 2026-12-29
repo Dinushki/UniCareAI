@@ -1,82 +1,71 @@
-# UniCare AI
+# UniCare AI · Student support · v2.1
 
-A local, English-language undergraduate support chatbot for a coursework demonstration. It answers questions about studying, exam stress, time management, university adjustment and finding support. Students can open **How this answer was made** to inspect the passages, similarity scores and ontology paths behind a response.
+A local English-language coursework prototype for undergraduate students. It provides preliminary guidance and links to resources. Use fictional scenarios only. It cannot provide therapy, verify appointments or contact anyone.
 
-**Use fictional examples only.** The prototype provides general educational guidance. It cannot confirm university-specific services, diagnose conditions, provide therapy or handle emergencies. A referral identifies a type of service. It does not contact anyone or book an appointment.
+## V2.1 evaluation evidence
 
-## Evidence
+[Two-run analysis and case review](docs/evidence-v2.1/review.md) · [Original evaluation exports](docs/evidence-v2.1) · [Ontology](ontology/unicare.ttl) · [Guidance documents](data/knowledge_base.json) · [Evaluation code](evaluate_unicare.py)
 
-| Material | Files |
-| --- | --- |
-| Chat interface and request handling | [Application](app.py) · [Safety rules](src/safety_layer.py) |
-| Retrieval and generation | [Chunking](src/prepare_kb.py) · [Vector search](src/vector_search.py) · [Baseline RAG](src/rag_pipeline.py) · [Ontology RAG](src/ontology_rag.py) · [Ollama client](src/ollama_client.py) |
-| Knowledge representation | [Source-linked documents](data/knowledge_base.json) · [Turtle ontology](ontology/unicare.ttl) · [Graph builder and routing](src/student_ontology.py) |
-| Evaluation | [Cases and runner](evaluate_unicare.py) · [Recorded run](tests/results/evaluation_20261227_193457_884463.json) · [Case review](tests/case_review.csv) · [Analysis](docs/evaluation.md) |
+The same 20 fictional cases were run twice on 28 December 2026. Both runs passed 20 technical checks, including six routing checks. Retrieved passages were consistent across the runs, while wording and completeness varied. Both methods scored 78.6% precision@2. Among passages actually sent to Gemma, the proportion matching the labels was 22/28 for ordinary RAG and 24/25 for ontology RAG. These measures describe retrieval. Answer quality requires a separate review.
 
-## Run on Windows
+T07 is an example of why the display check matters. In Run 1 it detected internal instructions and substituted the guide passages. In Run 2 the model generated a direct answer. These checks are heuristic. Read the [paired observations](docs/evidence-v2.1/review.md) or open docs/evidence-v2.1/review.html locally for a side-by-side view. The assessment is AI-assisted. Human score columns remain blank.
 
-The recorded test used Python 3.13.1 and RDFLib 7.6.0. Install [Python](https://www.python.org/downloads/) and [Ollama](https://ollama.com/download), then open Ollama. In PowerShell, start in the directory containing this README and app.py. The commands use the virtual environment directly.
+After setup, use **Evaluate.bat** to repeat the local evaluation. It runs the offline tests first. New results go to tests/results. Outputs and latency can vary. The [earlier V2 files](docs/evidence-v2) include a T07 example used as an offline regression fixture and four separate comparison runs. Keep these files available to the tests.
+
+## Windows quick start
+
+1. Extract the entire project into a new folder such as Desktop/UniCareAI-v2.1. Keep the previous installation and results separate. Close the previous server with Ctrl+C.
+2. Use Python 3.13 and open Ollama. Check the two model tags with `ollama list`. If needed, run `ollama pull all-minilm:22m` and `ollama pull gemma3:1b`. The models are outside this archive.
+3. Double-click **Start.bat**. Setup creates a local virtual environment and installs the pinned packages on the first run. Internet access may be needed for setup. Keep the terminal open. Visit http://127.0.0.1:8501/ if the browser does not open. Stop the server with Ctrl+C.
+4. Check for **Local AI ready**, ask a study question and expand **How this answer was made**. Check the source, scores, display method and graph path. The first model request can take longer while Ollama creates the index. **Guide mode** means the readiness check failed. Open Ollama, confirm model tags and refresh. An offline guide response cannot demonstrate model integration.
+5. Optional local account. Click **Guest → Create a local profile**. Use an invented alias like RiverFern and a unique demo passphrase of 12–128 characters. Save a guide, choose a profile avatar or pause motion. Never reuse a university password. Sign out after use. No email or account recovery service exists.
+
+## Manual PowerShell alternative
+
+Open the terminal in this directory. Activation is unnecessary.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-ollama list
-```
-
-Download any model missing from the list. The initial software and model downloads require internet access. If the local Ollama service is unavailable, open the Ollama app or run `ollama serve` in another terminal.
-
-```powershell
-ollama pull gemma3:1b
-ollama pull all-minilm:22m
-```
-
-Prepare the passages, build the graph, create the index and launch the app.
-
-```powershell
 .\.venv\Scripts\python.exe src/prepare_kb.py
 .\.venv\Scripts\python.exe src/student_ontology.py
-.\.venv\Scripts\python.exe src/vector_search.py --rebuild
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe app.py
 ```
 
-Expect 10 documents, 20 chunks, 233 RDF triples and 384 dimensions per vector. The generated index lives under `vector_db/`. The repository already includes the expanded corpus. The earlier migration script `src/expand_kb.py` is unnecessary for a fresh installation.
+If the default port is busy, stop the old server or run the final command with `--port 8502`. After editing guides, rebuild chunks, ontology and index. See [Evidence guide](docs/EVIDENCE.md).
 
-Visit [the local app](http://127.0.0.1:8501/). Keep the terminal open. If the port is occupied, append `--port 8502` to the last command and use port 8502. Press Ctrl+C to stop. On later launches with the same files, start Ollama and run the last command.
+## What changed
 
-Try **I need a study plan. How can I take better lecture notes using the Cornell method?** The recorded run retrieved KB07-02 and KB07-01. Check whether the answer covers both taking and reviewing notes. For an abstention example, ask for the official phone number of your university counselling centre.
+- A responsive chat interface with a painted landscape, animated birds, light and water, motion controls and a one-minute breathing timer. The timer is optional and has no validated therapeutic outcome.
+- Guest use, optional local profiles, saved guides, guide search, up to six current-tab chats, privacy masking and quick access to urgent information.
+- Separate KDU information cards and source links. These use explicit KDU queries and rules. They are excluded from the general vector index.
+- A FinancialSupport concept, more routing phrases and task tags for each paragraph. Funding and tutoring share one guide but use different evidence. The application checks repeated advice and selected omissions. The explanation identifies when a guide excerpt replaces a generated response.
+- A model-free guide fallback, separate test suite and human-review export. The archived results under docs/evidence-v2 belong to V2.
 
-## How the components work together
+## Architecture
 
-![Request screening, local retrieval, graph filtering, evidence checks and generation](docs/architecture.png)
+![Online workflow](docs/architecture.png)
 
-1. The local web app screens a question of up to 600 characters. Some requests trigger a fixed clarification, privacy prompt, abstention or referral. Limited follow-up handling uses a topic identifier.
-2. The preparation script validates document IDs and source fields, separates paragraphs, normalises whitespace and copies source metadata. MiniLM embeds the passages and query through the local Ollama service on port 11434. Vector search ranks all passages by cosine similarity.
-3. RDFLib matches English phrases and follows document recommendations, referrals and one related concern. If the graph supplies document IDs, the system keeps only those documents in the ranked list. Otherwise it keeps the full ranking. This is explicit graph traversal.
-4. The top two candidates must individually meet the general-guidance scope and a cosine threshold of 0.35 to enter the prompt. The system abstains when no passage qualifies or a request requires unavailable institutional details.
-5. Gemma receives the question, selected evidence and any matched graph information. The client uses a 2,048-token context window, a 180-token prediction limit and temperature 0.2. The app checks the response and displays the associated source links and referral categories. Model wording can vary.
+The Python server accepts loopback requests. The screening layer first handles risk, privacy, professional referrals, missing details, ambiguous prompts and public KDU cards. For general guidance, the app embeds the question with all-minilm:22m, computes cosine similarity and follows the ontology in [unicare.ttl](ontology/unicare.ttl) using RDFLib. Phrase matching finds candidate concerns. Direct links or one related concern select guides. If no document route matches, the full collection is available. The ontology branch can narrow evidence further by paragraph task. Up to two passages with cosine at least 0.35 can enter the prompt. The threshold is a design choice and needs calibration. Similarity is not a probability of correctness.
 
-![Seven OWL classes with subclass, resource and referral relationships](docs/ontology.png)
+The local Gemma 3 1B model receives JSON evidence plus graph information for recognised concerns. The generator uses a 2048-token context, a maximum of 180 generated tokens and temperature 0.2. Code checks output and adds source links. New wording, multilingual questions and mixed needs can still cause incorrect routes. For recovery when a model call fails, the offline path looks up an ontology-matched guide and uses word overlap. This path has no vector score and does not count as a model run.
 
-The graph contains seven concern instances, ten guidance documents and two generic referral services. For a counselling request, the direct referral identifies university counselling. A related concern, StudentSupport, links the request to KB05 and KB10. The graph describes the service category. The passages supply the factual context.
+![Selected ontology paths](docs/ontology.png)
 
-## Reproduce the evaluation
+The ontology diagram shows selected possible routes. There are seven classes, six object properties, six datatype properties, eight concern instances, ten guidance documents and two generic referral categories. These paths use graph traversal and explicit rules. The project does not run a general OWL reasoner.
 
-Run these from the same directory. The first two checks can run without Ollama after setup. The comparison and full evaluation require local models.
+## Data handling and limits
 
-```powershell
-.\.venv\Scripts\python.exe src/student_ontology.py --demo
-.\.venv\Scripts\python.exe src/safety_layer.py
-.\.venv\Scripts\python.exe src/ontology_rag.py --case support
-.\.venv\Scripts\python.exe evaluate_unicare.py
-```
+- Only the previous topic may accompany a short follow-up. A new chat resets context. **Clear**, refresh or changing accounts removes chats from this tab. Messages reach the local Python process. Permitted queries can reach the local Ollama service. Privacy rules can miss personal details. No transcripts are intentionally written by this chat application. Browser, operating-system and model logs have not been audited.
+- Profile aliases, avatars, preferences and saved guide IDs are stored in SQLite under `%USERPROFILE%\.unicare_ai\profiles.sqlite3`. Saved guides may reveal interests. The database is not encrypted. Passwords are stored as salted scrypt digests. Session tokens are in memory with a 30-minute account inactivity timeout. A timeout does not clear the visible tab. Do not share a browser profile. Delete the fictional profile through the account panel. Never include databases or real messages in coursework.
+- Local demonstration only. Do not expose this HTTP server publicly. Screening is rule based. Referrals indicate service categories. Recheck official information before any wider use. Opening source links contacts third parties.
+- The web app is the integrated entry point. Individual model and comparison scripts are for controlled fictional tests and do not offer the full set of chat safeguards.
 
-Other comparison options include `--case study` and `--case advising`. Each full evaluation writes a new timestamped JSON file under `tests/results/`. Use `--resume` only when the latest run was interrupted and the configuration is unchanged. The supplied run is already complete. Run `python tests/verify_results.py` to recalculate its retrieval metrics offline without generating new answers.
+## Sources and acknowledgement
 
-In the recorded run, 20/20 cases passed their technical checks. Both retrieval methods achieved 100% Hit@2 and 78.6% mean Precision@2 on 14 guidance questions. The graph changed which passages reached the prompt for two questions. [Analysis and limitations](docs/evaluation.md) explain where this helped and where answers remained incomplete.
+The ten general guides adapt [OpenStax College Success](https://openstax.org/books/college-success/pages/1-introduction) with short examples. See [per-guide attribution](data/knowledge_base.json) and [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The two separate [institutional summaries](data/campus.json) refer to [KDU facilities for students](https://kdu.ac.lk/facilities-for-students/). These are public summaries and no institutional endorsement is claimed. Confirm permitted coursework sources with the module guidance.
 
-## Data, limitations and acknowledgements
+The safety layer references [NIMH](https://nimh.health.gov.lk/), [1990 Suwa Seriya](https://www.1990.lk/faq/) and [WHO](https://www.who.int/news-room/questions-and-answers/item/suicide). See [RDFLib](https://rdflib.readthedocs.io/), [pyparsing](https://pypi.org/project/pyparsing/), [Ollama](https://ollama.com/), [Gemma 3](https://ollama.com/library/gemma3:1b), [MiniLM](https://ollama.com/library/all-minilm:22m) and [Graphviz](https://graphviz.org/).
 
-- The documents summarise and adapt [OpenStax, College Success](https://openstax.org/books/college-success/pages/1-introduction) with original examples. Each record includes its section URL, attribution and licence. The adapted guidance is shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The corpus contains general advice and no authorised campus directory.
-- The implementation uses [RDFLib](https://rdflib.readthedocs.io/), [Ollama](https://ollama.com/), [Gemma 3 1B](https://ollama.com/library/gemma3:1b) and [all-MiniLM 22M](https://ollama.com/library/all-minilm:22m). Model weights are downloaded separately. See [dependencies](requirements.txt).
-- The [screening code](src/safety_layer.py) includes references for its Sri Lanka examples. Review current institutional and local information before any wider use. English pattern matching may miss identifying details or urgent disclosures. The local app does not intentionally save chat transcripts. The evaluation runner saves its own fictional cases. Opening source links contacts external sites.
-- Generative AI assisted with implementation, test design, documentation, diagrams and qualitative review. The preserved evaluation JSON records an actual local run. The review comments are AI-assisted observations. No independent human ratings or clinical validation are claimed.
+Generative AI assisted substantially with code, tests, documentation, diagrams and the background illustration. Review, adapt and explain the work yourself. Follow institutional AI-use and acknowledgement rules. Test results must come from the actual release being described.

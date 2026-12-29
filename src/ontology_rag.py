@@ -12,14 +12,19 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 if __package__:
+    from . import output_check
+    from .focus import narrow, refine, focus
     from . import ollama_client as llm, student_ontology as ontology
     from . import vector_search as vectors, rag_pipeline as base
 else:
+    import output_check
+    from focus import narrow, refine, focus
     import ollama_client as llm, student_ontology as ontology
     import vector_search as vectors, rag_pipeline as base
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "funding":"My funding no longer covers my study costs. Who can explain financial assistance?",
     "study": "I forget what I read when revising for an exam. How can I practise recall?",
     "support": "I want to speak to a counsellor. How can I find counselling at university?",
     "advising": "I need to choose modules. What should I prepare for an academic adviser?",
@@ -40,8 +45,11 @@ def plan(question, ranked, graph=None):
                 referrals.append(str(label))
     allowed = set(route["document_ids"])
     pool = [h for h in ranked if not allowed or h["document_id"] in allowed]
+    # Preserve the vector ranking for a fair top-2 comparison, then apply
+    # task metadata to the eligible pool before selecting prompt evidence.
     hits = pool[:2]
-    context = [h for h in hits if h["scope"] == "general_guidance"
+    selected = narrow(question,pool)[:2] if graph is not None else hits
+    context = [h for h in selected if h["scope"] == "general_guidance"
                and h["score"] >= base.MIN_SCORE]
     if base.SPECIFIC.search(question):
         context = []
@@ -72,13 +80,30 @@ def respond(question, result):
             "The passages are the factual evidence.\n"
             + json.dumps(guidance) + "\n" + prompt
         )
+    if route["concerns"]:
+        tags = focus(question)
+        hint = ""
+        if "cornell" in tags:hint += "Explain the Cornell page layout including columns and the bottom summary. "
+        if tags == {"funding"}:hint += "Discuss financial help only. "
+        if tags == {"counselling"}:hint += "Focus only on how to find counselling. "
+        prompt = "Avoid repeating suggestions. Never assume a local service exists. "+hint+"\n"+prompt
     reply = llm.generate(prompt).strip()
     result["model_called"] = True
+    result["raw_generation"] = reply
     if not reply or "INSUFFICIENT" in reply.upper():
         return result
     if UNVERIFIED.search(reply):
         result["status"] = "unverified_detail"
         return result
+    reply, reason = output_check.check(question,reply,result["context"])
+    if reason:
+        result["replacement_reason"] = reason
+        if reply:
+            result.update(answer=reply, status="generated", presentation="Guide excerpt")
+        return result
+    if result["mode"]=="Ontology RAG":
+        reply, result["presentation"] = refine(question,reply,result["context"])
+        if not reply:return result
     result.update(status="generated", answer=reply)
     return result
 
@@ -96,7 +121,7 @@ def answer(question):
 
 
 def compare(question):
-    # Both runs use one query embedding. Only the graph filter and prompt differ.
+    # Both runs use one query embedding. The guided branch adds graph routing, task filtering and response checks.
     ranked = retrieve(question)
     plain = plan(question, ranked)
     guided = plan(question, ranked, ontology.load())
@@ -123,7 +148,7 @@ def show(data):
             f"{h['chunk_id']} ({h['score']:.4f})" for h in result["hits"]) or "none")
         context = result["context"]
         print("  Sent to Gemma:", ", ".join(h["chunk_id"] for h in context) or "none")
-        print("  Answer [" + result["status"] + "]:")
+        print("  Answer [" + result["status"] + ", " + result.get("presentation","Gemma" if result["model_called"] else "Rule") + "]:")
         print(textwrap.fill(result["answer"], width=90, initial_indent="  ", subsequent_indent="  "))
         if result["referrals"]:
             print("  Graph referral:", ", ".join(result["referrals"]), "(general category only)")

@@ -37,9 +37,11 @@ RELATIONS = {
 # Phrases are transparent rules. No student messages are written to the graph.
 CONCERNS = {
     "TimeManagement": ("AcademicConcern", "Managing time and deadlines",
-        ["plan my time", "deadlines", "same week", "time management", "manage my time", "study schedule"]),
+        ["putting off","procrastinating","stay accountable","put off","procrastination","plan my time", "deadlines", "same week", "time management", "manage my time", "study schedule"]),
+    "FinancialSupport": ("StudentConcern", "Finding financial guidance",
+        ["financial assistance","funding","financial aid","study costs","financial support","scholarship","bursary"]),
     "StudyPlanning": ("AcademicConcern", "Learning and recall",
-        ["forget what i read", "cannot remember", "can't remember", "recall", "revision", "study plan", "study tips"]),
+        ["cornell","lecture notes","forget what i read", "cannot remember", "can't remember", "recall", "revision", "study plan", "study tips"]),
     "ExamStress": ("WellbeingConcern", "Ordinary examination stress",
         ["exam stress", "exam anxiety", "nervous before", "exam nerves", "worried about my exam"]),
     "UniversityAdjustment": ("WellbeingConcern", "Adjusting to university",
@@ -49,7 +51,7 @@ CONCERNS = {
     "CourseChoice": ("AcademicConcern", "Request for academic advising",
         ["choose modules", "which modules", "module selection", "choose my courses", "academic adviser", "academic advisor"]),
     "CounsellingRequest": ("WellbeingConcern", "Request to speak to a counsellor",
-        ["speak to a counsellor", "talk to a counsellor", "see a counsellor",
+        ["counselling","counseling","counsellor","counselor","speak to a counsellor", "talk to a counsellor", "see a counsellor",
          "speak to a counselor", "talk to a counselor", "find counselling", "find counseling"]),
 }
 SERVICES = {
@@ -125,6 +127,8 @@ def build(documents):
         describe(U[key], U.GuidanceDocument, doc["title"], doc["text"].split("\n")[0],
                  doc, doc["scope"])
         connect(U[category], U.recommendsResource, U[key])
+        if key == "KB10":
+            connect(U.FinancialSupport, U.recommendsResource, U[key])
         if category == "StudentSupport":
             support.append(doc)
     if not support:
@@ -227,7 +231,8 @@ def main():
           "| Generic services:", len(SERVICES))
     print("Example links:")
     for item in sorted(g.subjects(RDF.type, U.GuidanceDocument)):
-        print(" ", name(g.value(item, U.applicableTo)), "--recommendsResource-->", name(item))
+        for concern in sorted(g.objects(item, U.applicableTo)):
+            print(" ", name(concern), "--recommendsResource-->", name(item))
     print("RDF round-trip and link checks: PASS | Triples:", len(g))
     print("Saved:", FILE.relative_to(ROOT))
 
